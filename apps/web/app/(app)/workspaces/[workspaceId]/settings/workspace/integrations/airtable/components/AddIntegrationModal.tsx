@@ -273,16 +273,16 @@ export const AddIntegrationModal = ({
         workspaceId,
         integrationData: airtableIntegrationData,
       });
-      if (result?.serverError) {
-        toast.error(getFormattedErrorMessage(result));
-        return;
-      }
-      if (isEditMode) {
-        toast.success(t("workspace.integrations.integration_updated_successfully"));
+      if (result?.data) {
+        if (isEditMode) {
+          toast.success(t("workspace.integrations.integration_updated_successfully"));
+        } else {
+          toast.success(t("workspace.integrations.integration_added_successfully"));
+        }
+        handleClose();
       } else {
-        toast.success(t("workspace.integrations.integration_added_successfully"));
+        toast.error(getFormattedErrorMessage(result));
       }
-      handleClose();
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Unknown error occurred");
     }
@@ -313,14 +313,13 @@ export const AddIntegrationModal = ({
       integrationData.config.data.splice(index, 1);
 
       const result = await createOrUpdateIntegrationAction({ workspaceId, integrationData });
-      if (result?.serverError) {
+      if (result?.data) {
+        handleClose();
+        router.refresh();
+        toast.success(t("workspace.integrations.integration_removed_successfully"));
+      } else {
         toast.error(getFormattedErrorMessage(result));
-        return;
       }
-      handleClose();
-      router.refresh();
-
-      toast.success(t("workspace.integrations.integration_removed_successfully"));
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Unknown error occurred");
     }

@@ -44,8 +44,7 @@ export const EditProfileDetailsForm = ({
 }: IEditProfileDetailsFormProps) => {
   const { t } = useTranslation();
 
-  const form = useForm<TEditProfileNameForm>({
-    defaultValues: {
+  const form = useForm<TEditProfileNameForm>({    defaultValues: {
       name: user.name,
       locale: user.locale,
       email: user.email,
@@ -120,13 +119,13 @@ export const EditProfileDetailsForm = ({
           ...data,
           name: data.name.trim(),
         });
-        if (result?.serverError) {
+        if (result?.data) {
+          toast.success(t("workspace.settings.profile.profile_updated_successfully"));
+          window.location.reload();
+          form.reset(data);
+        } else {
           toast.error(getFormattedErrorMessage(result));
-          return;
         }
-        toast.success(t("workspace.settings.profile.profile_updated_successfully"));
-        window.location.reload();
-        form.reset(data);
       } catch (error: any) {
         toast.error(`${t("common.error")}: ${error.message}`);
       }

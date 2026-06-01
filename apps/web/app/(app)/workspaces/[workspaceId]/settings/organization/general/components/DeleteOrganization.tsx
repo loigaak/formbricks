@@ -34,16 +34,16 @@ export const DeleteOrganization = ({
 
     try {
       const result = await deleteOrganizationAction({ organizationId: organization.id });
-      if (result?.serverError) {
+      if (result?.data) {
+        toast.success(t("workspace.settings.general.organization_deleted_successfully"));
+        if (typeof localStorage !== "undefined") {
+          localStorage.removeItem(FORMBRICKS_ENVIRONMENT_ID_LS);
+        }
+        router.push("/");
+      } else {
         toast.error(getFormattedErrorMessage(result));
         setIsDeleting(false);
-        return;
       }
-      toast.success(t("workspace.settings.general.organization_deleted_successfully"));
-      if (typeof localStorage !== "undefined") {
-        localStorage.removeItem(FORMBRICKS_ENVIRONMENT_ID_LS);
-      }
-      router.push("/");
     } catch (err) {
       toast.error(t("workspace.settings.general.error_deleting_organization_please_try_again"));
     }

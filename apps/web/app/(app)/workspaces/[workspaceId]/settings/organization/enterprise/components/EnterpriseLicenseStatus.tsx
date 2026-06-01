@@ -59,10 +59,6 @@ export const EnterpriseLicenseStatus = ({
     setIsRechecking(true);
     try {
       const result = await recheckLicenseAction({ workspaceId });
-      if (result?.serverError) {
-        toast.error(result.serverError || t("workspace.settings.enterprise.recheck_license_failed"));
-        return;
-      }
 
       if (result?.data) {
         if (result.data.status === "unreachable") {
@@ -76,7 +72,7 @@ export const EnterpriseLicenseStatus = ({
         }
         router.refresh();
       } else {
-        toast.error(t("workspace.settings.enterprise.recheck_license_failed"));
+        toast.error(result?.serverError || t("workspace.settings.enterprise.recheck_license_failed"));
       }
     } catch (error) {
       toast.error(

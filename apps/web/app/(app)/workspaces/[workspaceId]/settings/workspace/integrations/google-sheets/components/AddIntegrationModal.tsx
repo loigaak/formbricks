@@ -183,17 +183,17 @@ export const AddIntegrationModal = ({
         workspaceId,
         integrationData: googleSheetIntegrationData,
       });
-      if (result?.serverError) {
-        toast.error(getFormattedErrorMessage(result));
-        return;
-      }
-      if (selectedIntegration) {
-        toast.success(t("workspace.integrations.integration_updated_successfully"));
+      if (result?.data) {
+        if (selectedIntegration) {
+          toast.success(t("workspace.integrations.integration_updated_successfully"));
+        } else {
+          toast.success(t("workspace.integrations.integration_added_successfully"));
+        }
+        resetForm();
+        setOpen(false);
       } else {
-        toast.success(t("workspace.integrations.integration_added_successfully"));
+        toast.error(getFormattedErrorMessage(result));
       }
-      resetForm();
-      setOpen(false);
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Unknown error occurred");
     } finally {
@@ -230,12 +230,12 @@ export const AddIntegrationModal = ({
         workspaceId,
         integrationData: googleSheetIntegrationData,
       });
-      if (result?.serverError) {
+      if (result?.data) {
+        toast.success(t("workspace.integrations.integration_removed_successfully"));
+        setOpen(false);
+      } else {
         toast.error(getFormattedErrorMessage(result));
-        return;
       }
-      toast.success(t("workspace.integrations.integration_removed_successfully"));
-      setOpen(false);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Unknown error occurred");
     } finally {
